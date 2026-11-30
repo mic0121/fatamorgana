@@ -37,7 +37,14 @@ nav.solid{background:rgba(21,18,59,.88);backdrop-filter:blur(10px)}
 nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:600}
 nav ul a{text-decoration:none;opacity:.85}
 nav ul a:hover{opacity:1;color:var(--orange)}
-@media(max-width:720px){nav ul{display:none}}
+.menu-btn{display:none;font:inherit;font-size:24px;line-height:1;width:46px;height:46px;border-radius:50%;border:2px solid var(--cream);background:var(--ink);color:var(--cream);cursor:pointer}
+@media(max-width:960px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:70px;right:4vw;flex-direction:column;gap:4px;background:var(--ink);border:2px solid var(--cream);border-radius:20px;padding:10px;min-width:220px}
+  nav.open ul{display:flex}
+  nav ul a{display:block;padding:12px 16px;border-radius:12px;font-size:18px;opacity:1}
+  nav ul a:hover{background:var(--cream);color:var(--ink)}
+}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:min(100svh,960px);display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate}
@@ -203,12 +210,13 @@ dialog::backdrop{background:rgba(10,8,30,.92)}
 
 <nav id="nav">
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="">Fata Morgana</a>
-  <ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <ul id="menu">
     <li><a href="#prochain">Prochain spectacle</a></li>
-    <li><a href="#spectacles">Spectacles</a></li>
-    <li><a href="#photos">Photos</a></li>
+    <li><a href="#contact">Contacter</a></li>
     <li><a href="#collectif">Le collectif</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#spectacles">Voir nos spectacles</a></li>
+    <li><a href="#concept">À propos</a></li>
   </ul>
 </nav>
 
@@ -254,7 +262,7 @@ dialog::backdrop{background:rgba(10,8,30,.92)}
   </div>
 </section>
 
-<section class="concept">
+<section class="concept" id="concept">
   <div class="wrap">
     <p class="kicker">Le concept</p>
     <h2>Une illusion <em>par mois</em></h2>
@@ -445,6 +453,11 @@ document.querySelectorAll('dialog').forEach(d=>{
 
 // Nav opaque au défilement
 const nav=$('#nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+// Menu mobile
+const menuBtn=$('#menuBtn');
+menuBtn.onclick=()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'×':'☰';};
+$('#menu').onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.textContent='☰';}};
 </script>
 </body>
 </html>
