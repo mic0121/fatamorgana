@@ -94,6 +94,14 @@ h2 em{text-transform:none;color:var(--pink);font-stretch:100%}
 .mystery::before{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--ink);filter:blur(30px)}
 .mystery span{position:relative;font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(34px,4vw,54px);line-height:.95}
 .mystery span em{display:block;font-size:.5em;text-transform:none;color:var(--pink);margin-top:10px}
+.next .cast{margin-top:16px;font-size:17px}
+.next .cast b{color:var(--orange);text-transform:uppercase;letter-spacing:.1em;font-size:14px;margin-right:6px}
+.next-visuals{position:relative}
+.next-visuals button{all:unset;cursor:zoom-in;display:block}
+.mystery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.cast-thumb{position:absolute!important;right:-18px;bottom:-26px;width:38%;border-radius:16px;overflow:hidden;border:4px solid var(--cream);transform:rotate(5deg);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .3s}
+.cast-thumb:hover{transform:rotate(1deg) scale(1.04)}
+@media(max-width:860px){.cast-thumb{right:8px}}
 @media(max-width:860px){.next{grid-template-columns:1fr}}
 
 /* concept */
@@ -242,7 +250,7 @@ dialog::backdrop{background:rgba(10,8,30,.92)}
   <div class="wrap next">
     <div>
       <p class="kicker">Saison 2 · Prochain spectacle</p>
-      <h2>Le mirage <em>continue</em></h2>
+      <h2>Derrière <em>chaque porte</em></h2>
       <div class="date">
         <div class="day"><small>Déc.</small><b>07</b><small>2026</small></div>
         <ul>
@@ -251,13 +259,22 @@ dialog::backdrop{background:rgba(10,8,30,.92)}
           <li>5 $ à l'entrée</li>
         </ul>
       </div>
-      <p>Le titre et le concept seront dévoilés bientôt. Suivez-nous sur Instagram pour l'annonce — et réservez déjà votre soirée.</p>
+      <p>Les maisons de chambres : pour certains, une façon de se stabiliser rapidement et d'accéder à un logement abordable; pour d'autres, un système où des propriétaires exploitent la vulnérabilité de leurs locataires. Mais qui sont les gens qui y habitent? Quelles sont leurs ambitions, leurs regrets, leurs histoires?</p>
+      <p style="margin-top:12px">Un spectacle d'improvisation sous forme longue, une création de Xavier Bouchard-Venne.</p>
+      <p class="cast"><b>Avec</b> Emmanuel Pelletier-Michaud, Lilou Mallette, Samuel La Rochelle et Thomas Gaboury</p>
       <div class="cta" style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap">
-        <a class="btn fill" href="https://www.instagram.com/fata.morgana.impro/" target="_blank" rel="noopener">Suivre @fata.morgana.impro</a>
+        <a class="btn fill" href="https://www.instagram.com/p/DgIhzkym_iI/" target="_blank" rel="noopener">Voir l'annonce sur Instagram</a>
       </div>
     </div>
-    <div class="mystery" aria-label="Affiche à venir">
-      <span>Affiche<br>à venir<em>par Apartöne</em></span>
+    <div class="next-visuals">
+      <button class="poster-now" data-lbsrc="img/chambres_affiche_01.jpg" aria-label="Agrandir l'affiche">
+        <div class="mystery"><span>Derrière<br>chaque porte<em>7 décembre</em></span>
+          <img src="img/chambres_affiche_01.jpg" alt="Affiche — Derrière chaque porte" onerror="this.remove()">
+        </div>
+      </button>
+      <button class="cast-thumb" data-lbsrc="img/chambres_affiche_02.jpg" aria-label="Voir la distribution">
+        <img src="img/chambres_affiche_02.jpg" alt="La distribution de Derrière chaque porte" onerror="this.closest('button').remove()">
+      </button>
     </div>
   </div>
 </section>
@@ -450,6 +467,12 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lbPrev').click();if
 document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('click',e=>{ if(e.target===d||e.target.matches('[data-close]')||e.target.classList.contains('stage')) d.close(); });
 });
+
+
+// Affiche du prochain spectacle → visionneuse
+document.querySelectorAll('[data-lbsrc]').forEach(b=>b.onclick=()=>{
+  const list=[...document.querySelectorAll('[data-lbsrc]')].filter(x=>x.querySelector('img')).map(x=>x.dataset.lbsrc);
+  const i=list.indexOf(b.dataset.lbsrc); if(i>-1) openLB(list,i);});
 
 // Nav opaque au défilement
 const nav=$('#nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
